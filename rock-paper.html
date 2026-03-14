@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rock Paper Scissors</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f4f4f4;
+      padding-top: 50px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 15px 25px;
+      margin: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Rock Paper Scissors</h1>
+
+  <button onclick="playGame('rock')">Rock</button>
+  <button onclick="playGame('paper')">Paper</button>
+  <button onclick="playGame('scissors')">Scissors</button>
+
+  <div class="result" id="result"></div>
+
+  <script>
+    function playGame(playerMove) {
+      const computerMove = getComputerMove();
+      let result = "";
+
+      if (playerMove === computerMove) {
+        result = "It's a Tie!";
+      } 
+      else if (
+        (playerMove === "rock" && computerMove === "scissors") ||
+        (playerMove === "paper" && computerMove === "rock") ||
+        (playerMove === "scissors" && computerMove === "paper")
+      ) {
+        result = "You Win!";
+      } 
+      else {
+        result = "You Lose!";
+      }
+
+      document.getElementById("result").innerHTML =
+        `You chose <b>${playerMove}</b><br>
+         Computer chose <b>${computerMove}</b><br>
+         <br>${result}`;
+    }
+
+    function getComputerMove() {
+      const moves = ["rock", "paper", "scissors"];
+      const randomIndex = Math.floor(Math.random() * 3);
+      return moves[randomIndex];
+    }
+  </script>
+
+</body>
+</html>

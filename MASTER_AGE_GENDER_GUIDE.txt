@@ -1,0 +1,82 @@
+===========================================================
+MASTER GUIDE: AGE & GENDER (SEX) SYSTEM
+===========================================================
+
+This file contains EVERYTHING you need for the Age and Gender features.
+
+-----------------------------------------------------------
+SECTION 1: CURRENT SYSTEM STATUS
+-----------------------------------------------------------
+STATUS: FULLY ACTIVE
+
+The features are currently VISIBLE and WORKING on:
+1. Registration (register.php)
+2. User/Admin Profiles
+3. Edit Profile Sections
+4. Event Attendee Lists
+
+-----------------------------------------------------------
+SECTION 2: HOW TO ADD THESE FIELDS (3 Simple Steps)
+-----------------------------------------------------------
+If you ever need to manually redo these changes in `register.php`:
+
+1️⃣ THE DATABASE (Run once)
+   Open this link in your browser:
+   http://localhost/school_event_system/update_db_schema.php
+
+2️⃣ THE HTML (Show the fields) - Around LINE 112
+   Find the password field and PASTE this right after it:
+
+   <div class="form-group">
+       <label>Age</label>
+       <input type="number" name="age" required>
+   </div>
+   <div class="form-group">
+       <label>Sex</label>
+       <select name="sex" required>
+           <option value="Male">Male</option>
+           <option value="Female">Female</option>
+       </select>
+   </div>
+
+3️⃣ THE PHP (Save the data) - Around LINE 9 and 31
+   - At LINE 9, add this:
+     $age = $_POST['age'];
+     $sex = $_POST['sex'];
+
+   - At LINE 31, update your SQL to:
+     $stmt = $conn->prepare("INSERT INTO users (username, email, password, age, sex, role) VALUES (?, ?, ?, ?, ?, ?)");
+     $stmt->bind_param("sssiss", $username, $email, $hashed_password, $age, $sex, $role);
+
+-----------------------------------------------------------
+SECTION 3: OLD REGISTRATION CODE (Backup)
+-----------------------------------------------------------
+If you want to revert to the version WITHOUT Age/Sex, 
+copy and paste this code into `register.php`:
+
+<?php
+// BASIC PHP LOGIC
+require 'db_connect.php';
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $username = trim($_POST['username']);
+    $email = trim($_POST['email']);
+    $password = $_POST['password'];
+    $role = $_POST['role'];
+    $hashed_password = password_hash($password, PASSWORD_DEFAULT);
+    $stmt = $conn->prepare("INSERT INTO users (username, email, password, role) VALUES (?, ?, ?, ?)");
+    $stmt->bind_param("ssss", $username, $email, $hashed_password, $role);
+    if ($stmt->execute()) { header("Location: login.php"); exit; }
+}
+?>
+
+<!-- BASIC HTML FORM -->
+<form method="POST">
+    <input type="text" name="username" placeholder="Full Name" required>
+    <input type="email" name="email" placeholder="Email Address" required>
+    <input type="password" name="password" placeholder="Password" required>
+    <button type="submit">Create Account</button>
+</form>
+
+-----------------------------------------------------------
+✅ GUIDE COMPLETE. All information is now in this one file.
+-----------------------------------------------------------

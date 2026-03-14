@@ -1,0 +1,3 @@
+Project Title: School Event Management System
+
+The School Event System centralizes school activities by replacing manual sign-ups with a streamlined digital platform. Built using PHP and MySQL, it provides role-based access where admins easily create and manage events, and students conveniently browse, join, and track activities. This solution eliminates paperwork, optimizes resource allocation via real-time attendance tracking, and boosts student engagement. Ultimately, it fosters a connected and vibrant campus community by making event participation highly accessible.
